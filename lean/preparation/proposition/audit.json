@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and one half are excluded by irrationality. For a slope above one half its complementary slope has the same progression lengths, and its convergent denominator list has one additional initial one.",
+      "clause": "normalized-slope",
+      "conclusion": "The comparison is required at every admissible slope, and a failure at any such slope refutes the assertion for all Sturmian words.",
+      "definitions": "The parameter is the irrational rotation slope of the characteristic Sturmian word in Definition Two point Two point Three.",
+      "dependencies": "The slope hypotheses attach to the same word and the same continued fraction throughout the universal implication.",
+      "hypotheses": "Chapter Four adopts strictly positive slopes below one half using the complement symmetry in Lemma Four point Three point One.",
+      "nonvacuity": "The domain contains irrational slopes, including two minus the square root of three, for which the first denominator is three.",
+      "quantifiers": "The proposition ranges universally over real slopes and retains irrationality and both strict lower and upper bounds.",
+      "scope_and_credit": "Joshi sets the Chapter Four convention in the thesis and explicitly asks about all Sturmian words in the prospects chapter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower interval includes zero and excludes the cut. The upper interval includes the cut and excludes one. Remark Two point Two point Four allows open intervals on the actual orbit.",
+      "clause": "sturmian-coding",
+      "conclusion": "The word sampled by every progression is the word in Definition Two point Two point Three with intercept equal to the slope.",
+      "definitions": "Put the rotation coordinate at the fractional part of the index plus one times the slope. The floor increment equals one exactly in the upper interval, so true is the second letter and false the first.",
+      "dependencies": "The formula is the lower mechanical coding with intercept equal to the slope, expressed using integer floors and a Boolean decision.",
+      "hypotheses": "The admissible slope lies strictly between zero and one. Irrationality rules out fractional coordinates at zero and at the cut between the letters.",
+      "nonvacuity": "Every natural index has a fractional coordinate in the unit interval and hence has a well-defined symbol.",
+      "quantifiers": "The local Boolean function gives one symbol for every natural index of the right-infinite word, starting at zero.",
+      "scope_and_credit": "The interval coding and index convention come from Joshi. The pinned Trureturing file uses this same lower mechanical word.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A length of one is always allowed. An infinite progression gives arbitrary finite prefixes, and any unbounded set of finite lengths has supremum infinity.",
+      "clause": "progression-length",
+      "conclusion": "The returned value is the longest monochromatic progression length for the whole word, including the extended value specified in the thesis.",
+      "definitions": "The sampled indices advance by the fixed positive difference. The least upper bound in the extended naturals agrees with the finite maximum when bounded and gives infinity when unbounded.",
+      "dependencies": "The sampled symbol is the same local letter function as in the preceding clause. The extended natural ordering implements the stated supremum.",
+      "hypotheses": "The cumulative proposition supplies positive differences. Each length must itself be positive and all its sampled letters must agree.",
+      "nonvacuity": "At any start, choosing the actual first sampled symbol yields a valid length-one witness for each positive difference.",
+      "quantifiers": "The nested supremum ranges over every natural start, both Boolean letters and all positive natural lengths. Every natural offset below the length must have the selected symbol.",
+      "scope_and_credit": "The length and maximum follow Joshi’s Definitions Two point Six point One and Two point Six point Two and the whole-word convention in Remark Two point Six point Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zeroth denominator is one and gives only the comparison of the length at difference one with itself. The first positive index uses the first partial quotient.",
+      "clause": "convergent-denominator",
+      "conclusion": "The denominator used as the right-hand argument of the longest length is that of the convergent determined by the same slope and index.",
+      "definitions": "The generalized continued fraction of an irrational real in this interval produces the ordinary simple continued fraction with integer part zero and positive partial quotients.",
+      "dependencies": "The real cast matches the codomain of the continued-fraction denominator sequence and is injective on natural numbers.",
+      "hypotheses": "The irrational slope ensures the simple continued fraction has convergents at every index, so the natural denominator specified by the equality exists and is unique.",
+      "nonvacuity": "Each positive convergent has a positive integral denominator. In particular its own difference belongs to the comparison range.",
+      "quantifiers": "The index ranges over positive natural numbers. The natural denominator is fixed by its equality, after coercion, to the denominator of the convergent at that index.",
+      "scope_and_credit": "The indexing and denominator convention follow Theorem Two point Three point Five in Joshi’s thesis and match the pinned upstream claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of the tested difference with the denominator gives reflexivity, and the lower endpoint one is included whenever the denominator is positive.",
+      "clause": "cumulative-comparison",
+      "conclusion": "The longest length at the tested difference is at most the longest length at the convergent denominator, in the direction stated on printed page one hundred eighteen.",
+      "definitions": "Both terms use the same Sturmian word and extended-natural maximum. The right-hand argument is the convergent denominator.",
+      "dependencies": "The comparison depends on the preceding word, length and denominator definitions, and uses the positive orientation of the conjecture as the frozen proposition.",
+      "hypotheses": "The conditions are the slope domain, positive index, denominator identity and positive inclusive difference range. Every step distance in that range is admitted.",
+      "nonvacuity": "There are strict smaller positive differences when a convergent denominator exceeds one. The fixed disproof uses difference two and denominator three.",
+      "quantifiers": "For every admissible slope and positive convergent index, the comparison ranges over every positive integer difference up to and including the convergent denominator.",
+      "scope_and_credit": "Gandhar Joshi posed this comparison in the thesis. The pinned Trureturing theorem subsequently establishes its negation at the first convergent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range covers the equality case for the former step-distance restriction and the larger step distances newly included by the question.",
+      "clause": "step-distance-scope",
+      "conclusion": "The inequality from the earlier proposition is asked in the same direction even when the step distance exceeds the slope.",
+      "definitions": "The step distance is the smaller of the fractional part of the slope times the difference and its distance to one. It explains the restricted result in the thesis.",
+      "dependencies": "The step distance appears in the source explanation and the assumptions prose. The comparison in Lean needs only the positive difference range.",
+      "hypotheses": "The printed-page conjecture removes the earlier step-distance restriction. The frozen implication therefore applies to every difference satisfying the positive inclusive range.",
+      "nonvacuity": "The fixed witness has a step distance strictly exceeding its slope, so it tests the extension described on printed page one hundred eighteen.",
+      "quantifiers": "The cumulative implication covers all positive differences up to the denominator, for each slope and each positive convergent index.",
+      "scope_and_credit": "Joshi proved the restricted proposition and posed the extension. Trureturing’s refutation is credited in the stored prior-solution reference.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "02ea3bcb115968f3dca3e0f71637aafd178157e947eff643008294f18b2148aa",
+  "repository": "lean4human/L4H-20261212-181959-DE88-JoshiSturmianCumulativeProgressionBound",
+  "reviewer_operation": "site-review-fv6c8MZtuLFLFPHljuOGYUtZU2VqJ5SY1yAqnizCT9M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed page one hundred eighteen explicitly extends the cumulative comparison to all rotation step distances. I checked the complete comparison against the word coding, progression maximum, and convergent indexing defined earlier in the thesis. The normalization preserves progression lengths under letter complementation and the complementary denominators have only an additional initial one. The zeroth convergent contributes a reflexive inequality. The fixed upstream theorem refutes exactly this comparison.",
+  "source_digest": "d27303e26a73bde21d9d5fcf9cd6eb000ec0625f8c56e0ad1c76e38477fe37b4",
+  "target_id": "proposition"
+}
