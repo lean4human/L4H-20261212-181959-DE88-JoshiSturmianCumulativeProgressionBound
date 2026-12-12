@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\alpha$ be irrational with $0<\\alpha<\\tfrac12$.",
+      "id": "normalized-slope",
+      "lean_fragment": "  ∀ α : ℝ, Irrational α → 0 < α → α < 1 / 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the Sturmian word $(s_i)_{i\\ge0}$ by $s_i=a$ when $\\{(i+1)\\alpha\\}\\in[0,1-\\alpha)$ and $s_i=b$ when $\\{(i+1)\\alpha\\}\\in[1-\\alpha,1)$, where $\\{x\\}$ is the fractional part of $x$.",
+      "id": "sturmian-coding",
+      "lean_fragment": "  let letter (α : ℝ) (i : ℕ) : Bool :=\n    decide (⌊α + ((i + 1 : ℕ) : ℝ) * α⌋ - ⌊α + (i : ℝ) * α⌋ = (1 : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $d$, let $A_\\alpha(d)$ be the supremum in $\\mathbb{N}\\cup\\{\\infty\\}$ of the positive integer lengths $\\ell$ for which, for some start $i\\ge0$ and some letter $c\\in\\{a,b\\}$, we have $s_{i+kd}=c$ for all integers $0\\le k<\\ell$.",
+      "id": "progression-length",
+      "lean_fragment": "  let mapLength (α : ℝ) (d : ℕ) : ℕ∞ :=\n    ⨆ (i : ℕ) (a : Bool) (ℓ : ℕ) (_ : 0 < ℓ ∧ ∀ k < ℓ, letter α (i + k * d) = a),\n      (ℓ : ℕ∞)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $q_n$ be the denominator of the convergent $[0;a_1,\\ldots,a_n]$ of the simple continued fraction $\\alpha=[0;a_1,a_2,\\ldots]$.",
+      "id": "convergent-denominator",
+      "lean_fragment": "    ∀ n : ℕ, 1 ≤ n → ∀ q : ℕ, (q : ℝ) = (GenContFract.of α).dens n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $\\alpha$, every integer $n\\ge1$, and every integer $d$ with $1\\le d\\le q_n$, does the following inequality hold?\n$$\nA_\\alpha(d)\\le A_\\alpha(q_n)\n$$",
+      "id": "cumulative-comparison",
+      "lean_fragment": "      ∀ d : ℕ, 1 ≤ d → d ≤ q → mapLength α d ≤ mapLength α q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$q_0=1$ and $q_1=a_1$, the zeroth convergent contributes only $A_\\alpha(1)\\le A_\\alpha(1)$. Proposition Four point Four point Four establishes the inequality when $g(d)\\le\\alpha$, where $g(d)=\\min\\{\\{d\\alpha\\},1-\\{d\\alpha\\}\\}$. The conjecture on page 118 asks for the comparison for every positive $d\\le q_n$.",
+      "id": "step-distance-scope",
+      "lean_fragment": "      ∀ d : ℕ, 1 ≤ d → d ≤ q → mapLength α d ≤ mapLength α q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8adfba0494dbf8e5694009fff10b4cc559400889",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the all-differences comparison for irrational Sturmian slopes in the thesis normalization. It quantifies over all starts and both letters and uses extended natural numbers for progression lengths. The linked formal refutation gives a counterexample at the first convergent.",
+      "credit": "Gandhar Joshi posed the stronger comparison in his 2025 doctoral thesis at The Open University and proved the restricted comparison. Trureturing supplied the formal refutation.",
+      "motivation": "The thesis proves that a convergent denominator controls the longest monochromatic progression at smaller positive differences when the rotation step distance is at most the slope. Its prospects chapter asks whether the same comparison holds for every positive difference up to the denominator.",
+      "statement": "Let $\\alpha$ be irrational with $0<\\alpha<\\tfrac12$. Define the Sturmian word $(s_i)_{i\\ge0}$ by $s_i=a$ when $\\{(i+1)\\alpha\\}\\in[0,1-\\alpha)$ and $s_i=b$ when $\\{(i+1)\\alpha\\}\\in[1-\\alpha,1)$, where $\\{x\\}$ is the fractional part of $x$.\n\nFor a positive integer $d$, let $A_\\alpha(d)$ be the supremum in $\\mathbb{N}\\cup\\{\\infty\\}$ of the positive integer lengths $\\ell$ for which, for some start $i\\ge0$ and some letter $c\\in\\{a,b\\}$, we have $s_{i+kd}=c$ for all integers $0\\le k<\\ell$. Let $q_n$ be the denominator of the convergent $[0;a_1,\\ldots,a_n]$ of the simple continued fraction $\\alpha=[0;a_1,a_2,\\ldots]$.\n\nFor every such $\\alpha$, every integer $n\\ge1$, and every integer $d$ with $1\\le d\\le q_n$, does the following inequality hold?\n$$\nA_\\alpha(d)\\le A_\\alpha(q_n)\n$$",
+      "title": "Joshi’s stronger cumulative bound for monochromatic progressions in Sturmian words"
+    },
+    "zh": {
+      "contribution": "冻结命题在论文归一化的无理斜率范围内陈述全公差比较。最长长度涵盖所有起点和两种字母，并允许取无穷。所引形式化否证给出了第一个收敛分数处的反例。",
+      "credit": "Gandhar Joshi 在英国开放大学二零二五年博士论文中提出更强的比较，并证明了带旋转步距条件的比较。Trureturing 给出了形式化否证。",
+      "motivation": "论文证明了在旋转步距不超过斜率时，以收敛分数的分母为公差所得的最长单色等差数列，至少和较小正公差所得的一样长。论文展望询问该比较是否对不超过分母的每个正公差都成立。",
+      "statement": "设 $\\alpha$ 为满足 $0<\\alpha<\\tfrac12$ 的无理数。定义 Sturmian 词 $(s_i)_{i\\ge0}$。当 $\\{(i+1)\\alpha\\}\\in[0,1-\\alpha)$ 时，取 $s_i=a$。当 $\\{(i+1)\\alpha\\}\\in[1-\\alpha,1)$ 时，取 $s_i=b$。这里 $\\{x\\}$ 表示 $x$ 的小数部分。\n\n对正整数 $d$，令 $A_\\alpha(d)$ 为下述正整数长度 $\\ell$ 在 $\\mathbb{N}\\cup\\{\\infty\\}$ 中的上确界：存在起点 $i\\ge0$ 和字母 $c\\in\\{a,b\\}$，使得对每个整数 $0\\le k<\\ell$ 均有 $s_{i+kd}=c$。将 $\\alpha$ 写成简单连分数 $[0;a_1,a_2,\\ldots]$，令 $q_n$ 为收敛分数 $[0;a_1,\\ldots,a_n]$ 的分母。\n\n对每个这样的 $\\alpha$、每个整数 $n\\ge1$ 和每个满足 $1\\le d\\le q_n$ 的整数 $d$，下式是否都成立？\n$$\nA_\\alpha(d)\\le A_\\alpha(q_n)\n$$",
+      "title": "Joshi 关于 Sturmian 词中单色等差数列的更强累积界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-181959-DE88-JoshiSturmianCumulativeProgressionBound",
+  "review_scope": {
+    "boundary_cases": "Word indices begin at zero, and the irrational orbit avoids the partition endpoints. Index zero for the convergent adds a reflexive comparison, and equality at the upper difference endpoint is included.",
+    "correspondence": {
+      "conclusion": "The maximum monochromatic progression length at every such difference is at most the maximum length at that convergent denominator.",
+      "correspondence": "The shifted floor increment implements the two-interval coding. The nested supremum and continued-fraction denominator express the progression and convergent definitions in the source.",
+      "definitions": "The characteristic Sturmian word uses the thesis interval coding, the progression length is a whole-word supremum, and the comparison argument is a simple continued-fraction denominator.",
+      "hypotheses": "The slope is irrational and strictly between zero and one half. The convergent index and difference are positive integers, and the difference is bounded above by the denominator.",
+      "reviewer": "site-review-fv6c8MZtuLFLFPHljuOGYUtZU2VqJ5SY1yAqnizCT9M",
+      "scope": "This is the cumulative conjecture in the prospects chapter. The all-differences scope extends the earlier proposition, and the registered question is stated in its original affirmative direction.",
+      "source_statement": "Gandhar Joshi’s thesis, Section Six point One, printed page one hundred eighteen, asks for the stronger cumulative comparison over all step distances."
+    },
+    "dependencies": "The source comparison uses the thesis definitions of the word, progressions and simple continued fractions. The frozen target expresses these with Mathlib integer floors, extended naturals, and generalized continued fractions.",
+    "domains": "Real irrational slopes, natural word indices and positive natural differences and lengths. Maximum lengths take values in the extended naturals.",
+    "nonvacuity": "Every difference admits length one, every convergent has a positive natural denominator, and the pinned witness has denominator three and a strictly smaller admissible difference.",
+    "preparer": "site-publication-8adfba0494dbf8e5694009fff10b4cc559400889",
+    "reviewer": "site-review-fv6c8MZtuLFLFPHljuOGYUtZU2VqJ5SY1yAqnizCT9M",
+    "source_sha256": "d27303e26a73bde21d9d5fcf9cd6eb000ec0625f8c56e0ad1c76e38477fe37b4",
+    "target_digest": "4aa1de51de53c5b52ad3a6807335ae50a9da3c0e19655db24bb16c31822899bc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gandhar Joshi"
+    ],
+    "locator": "Printed page 118, Section Six point One, Stronger cumulative bound",
+    "path": "README.md",
+    "prior_credit": "Gandhar Joshi posed the comparison for all step distances in his thesis and proved the restricted comparison in Proposition Four point Four point Four. Trureturing formalized a counterexample at the first convergent.",
+    "revision": "8adfba0494dbf8e5694009fff10b4cc559400889",
+    "sha256": "d27303e26a73bde21d9d5fcf9cd6eb000ec0625f8c56e0ad1c76e38477fe37b4"
+  },
+  "source_digest": "d27303e26a73bde21d9d5fcf9cd6eb000ec0625f8c56e0ad1c76e38477fe37b4",
+  "sources": {
+    "README.md": {
+      "sha256": "d27303e26a73bde21d9d5fcf9cd6eb000ec0625f8c56e0ad1c76e38477fe37b4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let letter (α : ℝ) (i : ℕ) : Bool :=\n    decide (⌊α + ((i + 1 : ℕ) : ℝ) * α⌋ - ⌊α + (i : ℝ) * α⌋ = (1 : ℤ))\n  let mapLength (α : ℝ) (d : ℕ) : ℕ∞ :=\n    ⨆ (i : ℕ) (a : Bool) (ℓ : ℕ) (_ : 0 < ℓ ∧ ∀ k < ℓ, letter α (i + k * d) = a),\n      (ℓ : ℕ∞)\n  ∀ α : ℝ, Irrational α → 0 < α → α < 1 / 2 →\n    ∀ n : ℕ, 1 ≤ n → ∀ q : ℕ, (q : ℝ) = (GenContFract.of α).dens n →\n      ∀ d : ℕ, 1 ≤ d → d ≤ q → mapLength α d ≤ mapLength α q\n",
+    "state": "preparing",
+    "target_digest": "4aa1de51de53c5b52ad3a6807335ae50a9da3c0e19655db24bb16c31822899bc"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "此题问连分数收敛分数的分母作为公差时，最长单色等差数列是否总能达到或超过每个更小正公差对应的最长长度。"
         }
       },
+      "review": {
+        "boundary_cases": "Word indices begin at zero, and the irrational orbit avoids the partition endpoints. Index zero for the convergent adds a reflexive comparison, and equality at the upper difference endpoint is included.",
+        "correspondence": {
+          "conclusion": "The maximum monochromatic progression length at every such difference is at most the maximum length at that convergent denominator.",
+          "correspondence": "The shifted floor increment implements the two-interval coding. The nested supremum and continued-fraction denominator express the progression and convergent definitions in the source.",
+          "definitions": "The characteristic Sturmian word uses the thesis interval coding, the progression length is a whole-word supremum, and the comparison argument is a simple continued-fraction denominator.",
+          "hypotheses": "The slope is irrational and strictly between zero and one half. The convergent index and difference are positive integers, and the difference is bounded above by the denominator.",
+          "reviewer": "site-review-fv6c8MZtuLFLFPHljuOGYUtZU2VqJ5SY1yAqnizCT9M",
+          "scope": "This is the cumulative conjecture in the prospects chapter. The all-differences scope extends the earlier proposition, and the registered question is stated in its original affirmative direction.",
+          "source_statement": "Gandhar Joshi’s thesis, Section Six point One, printed page one hundred eighteen, asks for the stronger cumulative comparison over all step distances."
+        },
+        "dependencies": "The source comparison uses the thesis definitions of the word, progressions and simple continued fractions. The frozen target expresses these with Mathlib integer floors, extended naturals, and generalized continued fractions.",
+        "domains": "Real irrational slopes, natural word indices and positive natural differences and lengths. Maximum lengths take values in the extended naturals.",
+        "evidence": {
+          "audit_sha256": "8049e3dfbcfebdb79ff0b488dfc5e6127694649760358ff68c6a367ce40af2dc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "02ea3bcb115968f3dca3e0f71637aafd178157e947eff643008294f18b2148aa"
+        },
+        "nonvacuity": "Every difference admits length one, every convergent has a positive natural denominator, and the pinned witness has denominator three and a strictly smaller admissible difference.",
+        "preparer": "site-publication-8adfba0494dbf8e5694009fff10b4cc559400889",
+        "reviewer": "site-review-fv6c8MZtuLFLFPHljuOGYUtZU2VqJ5SY1yAqnizCT9M",
+        "source_sha256": "d27303e26a73bde21d9d5fcf9cd6eb000ec0625f8c56e0ad1c76e38477fe37b4",
+        "target_digest": "4aa1de51de53c5b52ad3a6807335ae50a9da3c0e19655db24bb16c31822899bc"
+      },
       "source": {
         "authors": [
           "Gandhar Joshi"
@@ -34,7 +58,7 @@
         "revision": "8adfba0494dbf8e5694009fff10b4cc559400889",
         "sha256": "d27303e26a73bde21d9d5fcf9cd6eb000ec0625f8c56e0ad1c76e38477fe37b4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4aa1de51de53c5b52ad3a6807335ae50a9da3c0e19655db24bb16c31822899bc"
     }
   }
