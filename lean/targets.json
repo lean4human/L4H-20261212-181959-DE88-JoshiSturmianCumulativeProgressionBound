@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-181959-DE88-JoshiSturmianCumulativeProgressionBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\alpha$ be irrational with $0<\\alpha<\\tfrac12$. Define the Sturmian word $(s_i)_{i\\ge0}$ by $s_i=a$ when $\\{(i+1)\\alpha\\}\\in[0,1-\\alpha)$ and $s_i=b$ when $\\{(i+1)\\alpha\\}\\in[1-\\alpha,1)$, where $\\{x\\}$ is the fractional part of $x$.\n\nFor a positive integer $d$, let $A_\\alpha(d)$ be the supremum in $\\mathbb{N}\\cup\\{\\infty\\}$ of the positive integer lengths $\\ell$ for which, for some start $i\\ge0$ and some letter $c\\in\\{a,b\\}$, we have $s_{i+kd}=c$ for all integers $0\\le k<\\ell$. Let $q_n$ be the denominator of the convergent $[0;a_1,\\ldots,a_n]$ of the simple continued fraction $\\alpha=[0;a_1,a_2,\\ldots]$.\n\nFor every such $\\alpha$, every integer $n\\ge1$, and every integer $d$ with $1\\le d\\le q_n$, does the following inequality hold?\n$$\nA_\\alpha(d)\\le A_\\alpha(q_n)\n$$",
+          "title": "Joshi’s stronger cumulative bound for monochromatic progressions in Sturmian words",
+          "value": "The question asks whether a convergent denominator always gives at least as long a monochromatic progression as every smaller positive difference."
+        },
+        "zh": {
+          "statement": "设 $\\alpha$ 为满足 $0<\\alpha<\\tfrac12$ 的无理数。定义 Sturmian 词 $(s_i)_{i\\ge0}$。当 $\\{(i+1)\\alpha\\}\\in[0,1-\\alpha)$ 时，取 $s_i=a$。当 $\\{(i+1)\\alpha\\}\\in[1-\\alpha,1)$ 时，取 $s_i=b$。这里 $\\{x\\}$ 表示 $x$ 的小数部分。\n\n对正整数 $d$，令 $A_\\alpha(d)$ 为下述正整数长度 $\\ell$ 在 $\\mathbb{N}\\cup\\{\\infty\\}$ 中的上确界：存在起点 $i\\ge0$ 和字母 $c\\in\\{a,b\\}$，使得对每个整数 $0\\le k<\\ell$ 均有 $s_{i+kd}=c$。将 $\\alpha$ 写成简单连分数 $[0;a_1,a_2,\\ldots]$，令 $q_n$ 为收敛分数 $[0;a_1,\\ldots,a_n]$ 的分母。\n\n对每个这样的 $\\alpha$、每个整数 $n\\ge1$ 和每个满足 $1\\le d\\le q_n$ 的整数 $d$，下式是否都成立？\n$$\nA_\\alpha(d)\\le A_\\alpha(q_n)\n$$",
+          "title": "Joshi 关于 Sturmian 词中单色等差数列的更强累积界",
+          "value": "此题问连分数收敛分数的分母作为公差时，最长单色等差数列是否总能达到或超过每个更小正公差对应的最长长度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gandhar Joshi"
+        ],
+        "locator": "Printed page 118, Section Six point One, Stronger cumulative bound",
+        "path": "README.md",
+        "prior_credit": "Gandhar Joshi posed the comparison for all step distances in his thesis and proved the restricted comparison in Proposition Four point Four point Four. Trureturing formalized a counterexample at the first convergent.",
+        "revision": "8adfba0494dbf8e5694009fff10b4cc559400889",
+        "sha256": "d27303e26a73bde21d9d5fcf9cd6eb000ec0625f8c56e0ad1c76e38477fe37b4"
+      },
+      "state": "preparing",
+      "target_digest": "4aa1de51de53c5b52ad3a6807335ae50a9da3c0e19655db24bb16c31822899bc"
+    }
+  }
 }
